@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ profile.full_name }} | Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+  <!-- Load main templates stylesheet -->
+  <link rel="stylesheet" href="/static/css/templates.css">
+  
+  <style>
+    /* Reset & base styling for public view */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      line-height: 1.6;
+    }
+    
+    /* Layout wrappers */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+    
+    .nav-logo {
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease;
+    }
+    
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+    
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 40px 60px;
+    }
+    
+    .hero h1 {
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+    
+    .section {
+      padding: 100px 40px;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+    
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    
+    .tech-pill {
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    
+    .card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+    
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+    
+    .btn-primary {
+      background-color: #2563eb;
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+    
+    .footer {
+      padding: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.6;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    /* Responsive details */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      .nav-links {
+        display: none; /* simple mobile collapse */
+      }
+      .hero {
+        padding: 100px 20px 40px;
+      }
+      .section {
+        padding: 60px 20px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  {% set theme_class = 'portfolio-dark-cyber' %}
+  {% if portfolio.theme == 'glass_light' %}
+    {% set theme_class = 'portfolio-glass-light' %}
+  {% elif portfolio.theme == 'corporate' %}
+    {% set theme_class = 'portfolio-corporate' %}
+  {% endif %}
+
+  <div class="{{ theme_class }}">
+    
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+      <a href="#" class="nav-logo">{{ profile.full_name }}</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="about">
+      <h1>Hi, I'm {{ profile.full_name }} 👋</h1>
+      <p>{{ portfolio.about_text }}</p>
+      <div style="margin-top: 30px;">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      </div>
+    </header>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+      <h2 class="section-title">Technical Capabilities</h2>
+      <div class="skills-grid">
+        {% for skill in skills %}
+          <span class="tech-pill">{{ skill.name if skill.name is defined else skill }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
+      <h2 class="section-title">Projects Showcase</h2>
+      <div class="projects-grid">
+        {% for proj in projects %}
+          <div class="card">
+            <div>
+              <h3>{{ proj.title }}</h3>
+              <p>{{ proj.description }}</p>
+            </div>
+            <div class="card-footer">
+              <span class="tech-pill">{{ proj.tech_stack }}</span>
+              {% if proj.link and proj.link != '#' and proj.link != '' %}
+                <a href="{{ proj.link }}" target="_blank" style="text-decoration:none; color:inherit; font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:4px;">
+                  Codebase &rarr;
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact" style="text-align: center; max-width: 800px; margin: 0 auto;">
+      <h2 class="section-title" style="display:block;">Get In Touch</h2>
+      <p style="font-size:1.1rem; opacity:0.8; margin-bottom:40px;">
+        {{ contact.cta if contact.cta is defined else "Interested in collaborating or hiring? Reach out using the details below!" }}
+      </p>
+      <div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap; font-size:1.1rem; font-weight:600;">
+        <a href="mailto:{{ contact.email }}" style="text-decoration:none; color:inherit;">✉ {{ contact.email }}</a>
+        {% if contact.phone %}
+          <a href="tel:{{ contact.phone }}" style="text-decoration:none; color:inherit;">📞 {{ contact.phone }}</a>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>&copy; {{ profile.full_name }}. All rights reserved.</p>
+      <p style="font-size:0.75rem; margin-top:6px; opacity:0.7;">Powered by Antigravity AI Resume & Portfolio Builder</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

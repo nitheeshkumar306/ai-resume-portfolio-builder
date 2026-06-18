@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume & Portfolio Builder</title>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <!-- Template Stylesheet -->
+  <link rel="stylesheet" href="/static/css/templates.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================================================
+     AUTHENTICATION VIEW (REGISTER & LOGIN CARDS)
+     ========================================================================== -->
+  <div id="auth-view" class="auth-container" style="display: none;">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Antigravity AI</h1>
+        <p>Resume & Portfolio Builder</p>
+      </div>
+
+      <!-- Login Form Panel -->
+      <div id="login-form-container">
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username or Email</label>
+            <input type="text" id="login-username" class="form-control" placeholder="e.g. nitheesh" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        </form>
+        <div class="auth-toggle">
+          Don't have an account? <a href="#" id="to-register">Register</a>
+        </div>
+      </div>
+
+      <!-- Registration Form Panel -->
+      <div id="register-form-container" style="display: none;">
+        <form id="register-form">
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" class="form-control" placeholder="e.g. nitheesh" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="e.g. name@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <input type="password" id="reg-confirm-password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+        <div class="auth-toggle">
+          Already have an account? <a href="#" id="to-login">Log In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     DASHBOARD VIEW PANEL
+     ========================================================================== -->
+  <div id="app-view" class="dashboard-container" style="display: none;">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <h2>AI Builder Suite</h2>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="menu-item active">
+          <a href="#profile">📝 Profile Data</a>
+        </li>
+        <li class="menu-item">
+          <a href="#resume">📄 ATS Resume</a>
+        </li>
+        <li class="menu-item">
+          <a href="#cover-letter">✉ Cover Letter</a>
+        </li>
+        <li class="menu-item">
+          <a href="#portfolio">🌐 Portfolio Site</a>
+        </li>
+        <li class="menu-item">
+          <a href="#history">⏳ Saved History</a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div class="theme-switch">
+          <span id="theme-text">Light Mode</span>
+          <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+        </div>
+        
+        <div class="user-info">
+          <div id="session-avatar" class="user-avatar">US</div>
+          <div class="user-details">
+            <span id="session-username" class="user-name">Username</span>
+            <span id="session-email" class="user-email">email@domain.com</span>
+          </div>
+        </div>
+        
+        <button id="logout-btn" class="btn btn-secondary btn-block" style="padding: 8px;">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- ==================== SECTION: PROFILE DATA ==================== -->
+      <section id="profile" class="dashboard-section active">
+        <div class="section-header" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h1>Profile Builder</h1>
+            <p>Enter your professional details. This data is used by Gemini AI to customize materials.</p>
+          </div>
+          <div id="gemini-status" class="status-indicator status-inactive">● Checking Status</div>
+        </div>
+        
+        <form id="profile-form">
+          <!-- Card: Contact & Objective -->
+          <div class="card">
+            <div class="card-title">Personal & Contact Info</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" class="form-control" required placeholder="e.g. Nitheesh Kumar">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="profile-email">Professional Email</label>
+                <input type="email" id="profile-email" class="form-control" required placeholder="e.g. nitheesh@example.com">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="profile-phone">Phone Number</label>
+                <input type="text" id="profile-phone" class="form-control" placeholder="e.g. +1 (555) 019-2834">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="profile-objective">Career Objective</label>
+              <textarea id="profile-objective" class="form-control" rows="3" placeholder="Brief statement about your career goals and what value you bring to employers..."></textarea>
+            </div>
+          </div>
+
+          <!-- Card: Skills Pills -->
+          <div class="card">
+            <div class="card-title">Skills & Technologies</div>
+            <div class="skill-input-container">
+              <input type="text" id="skill-input" class="form-control" placeholder="e.g. Python, SQL, REST APIs (Press Enter or Click Add)">
+              <button type="button" id="add-skill-btn" class="btn btn-secondary">Add</button>
+            </div>
+            <div id="skills-pills-container" class="tags-list"></div>
+          </div>
+
+          <!-- Card: Work Experience -->
+          <div class="card">
+            <div class="card-title">Work Experience</div>
+            <div id="experience-list"></div>
+            <button type="button" id="add-exp-btn" class="add-more-btn">+ Add Work Experience</button>
+          </div>
+
+          <!-- Card: Projects -->
+          <div class="card">
+            <div class="card-title">Projects</div>
+            <div id="projects-list"></div>
+            <button type="button" id="add-proj-btn" class="add-more-btn">+ Add Project</button>
+          </div>
+
+          <!-- Card: Education -->
+          <div class="card">
+            <div class="card-title">Education</div>
+            <div id="education-list"></div>
+            <button type="button" id="add-edu-btn" class="add-more-btn">+ Add Education</button>
+          </div>
+
+          <!-- Card: Certifications -->
+          <div class="card">
+            <div class="card-title">Certifications</div>
+            <div id="certifications-list"></div>
+            <button type="button" id="add-cert-btn" class="add-more-btn">+ Add Certification</button>
+          </div>
+
+          <div style="margin-top: 30px;">
+            <button type="submit" class="btn btn-primary btn-block" style="padding: 16px;">💾 Save and Sync Profile Details</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== SECTION: ATS RESUME ==================== -->
+      <section id="resume" class="dashboard-section">
+        <div class="section-header">
+          <h1>AI ATS Resume Builder</h1>
+          <p>Generate optimized ATS resumes based on your saved profile. Instantly switch templates and export to PDF.</p>
+        </div>
+        
+        <div class="workspace-split">
+          <!-- Setup panel -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">Configure Resume</div>
+            
+            <div class="form-group">
+              <label for="resume-template-select">Select Template Design</label>
+              <select id="resume-template-select" class="form-control">
+                <option value="modern" selected>Modern Slate (Sidebar & Sans-Serif)</option>
+                <option value="classic">Minimalist Classic (Traditional & Serif)</option>
+                <option value="innovator">Tech Innovator (Grid & Compact)</option>
+              </select>
+            </div>
+            
+            <button type="button" id="generate-resume-btn" class="btn btn-primary btn-block" style="margin-top: 10px;">✨ Generate ATS Resume with Gemini AI</button>
+            
+            <div style="margin-top: 24px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Why use Gemini ATS resumes?</strong>
+              <ul style="margin-left: 16px; margin-top: 6px;">
+                <li>Identifies and incorporates industry-standard keywords based on your skills.</li>
+                <li>Rewrites weak descriptions into action-oriented bullet points.</li>
+                <li>Formats lists properly to guarantee parsing success in HR software.</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- Live Preview panel -->
+          <div class="preview-container">
+            <div class="preview-toolbar">
+              <span style="font-weight:600; font-size:0.9rem;">Live Print Preview</span>
+              <div class="preview-actions">
+                <button type="button" id="print-resume-btn" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;">📥 Export as PDF</button>
+              </div>
+            </div>
+            <div class="preview-body">
+              <div id="resume-preview-box" class="resume-paper-container">
+                <div style="text-align:center; padding:100px 20px; color:var(--text-secondary);">
+                  <p style="font-size:1.1rem; margin-bottom:10px;">No Resume Active</p>
+                  <p style="font-size:0.85rem; color:var(--text-muted);">Configure options and click "Generate ATS Resume" on the left.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION: COVER LETTER ==================== -->
+      <section id="cover-letter" class="dashboard-section">
+        <div class="section-header">
+          <h1>AI Cover Letter Writer</h1>
+          <p>Generate highly tailored, professional cover letters written for your target role and company.</p>
+        </div>
+        
+        <div class="workspace-split">
+          <!-- Setup panel -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">Target Job Details</div>
+            
+            <form id="cl-form">
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="cl-company">Company Name</label>
+                  <input type="text" id="cl-company" class="form-control" required placeholder="e.g. OpenAI">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="cl-role">Job Title</label>
+                  <input type="text" id="cl-role" class="form-control" required placeholder="e.g. Front-End Engineer">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="cl-recipient">Recipient Name (Optional)</label>
+                <input type="text" id="cl-recipient" class="form-control" placeholder="e.g. Jane Doe, Tech Lead (or Hiring Manager)">
+              </div>
+              
+              <div class="form-group">
+                <label for="cl-desc">Job Description / Requirements (Optional)</label>
+                <textarea id="cl-desc" class="form-control" rows="5" placeholder="Paste target requirements here to align your cover letter keywords..."></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-block">✨ Write Cover Letter with Gemini AI</button>
+            </form>
+          </div>
+          
+          <!-- Live Preview panel -->
+          <div class="preview-container">
+            <div class="preview-toolbar">
+              <span style="font-weight:600; font-size:0.9rem;">Tailored Cover Letter Text</span>
+              <div class="preview-actions">
+                <button type="button" id="copy-cl-btn" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;">📋 Copy to Clipboard</button>
+              </div>
+            </div>
+            <div class="preview-body" style="padding: 30px; background-color: var(--bg-secondary); overflow-y: auto;">
+              <div id="cl-preview-text" style="font-family: var(--font-primary); font-size: 0.95rem; line-height: 1.6; color: var(--text-primary);">
+                Preview of your generated cover letter will appear here...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION: PORTFOLIO SITE ==================== -->
+      <section id="portfolio" class="dashboard-section">
+        <div class="section-header">
+          <h1>AI Portfolio Site Manager</h1>
+          <p>Launch a clean personal portfolio copy dynamically hosted on your user URL. Generate premium theme styles.</p>
+        </div>
+        
+        <div class="workspace-split">
+          <!-- Setup panel -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">Configure Live Site</div>
+            
+            <div class="form-group">
+              <label for="portfolio-theme-select">Portfolio Design Theme</label>
+              <select id="portfolio-theme-select" class="form-control">
+                <option value="dark_cyber" selected>Dark Cyber (Monospace Neon-Purple)</option>
+                <option value="glass_light">Glassmorphic Light (Soft Rose Gradient)</option>
+                <option value="corporate">Minimalist Corporate (Professional Blue Slate)</option>
+              </select>
+            </div>
+            
+            <button type="button" id="generate-portfolio-btn" class="btn btn-primary btn-block" style="margin-top: 10px;">✨ Generate Portfolio with Gemini AI</button>
+            
+            <div style="margin-top: 24px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Live Hosting Feature:</strong>
+              <p style="margin-top:4px;">Once generated, your portfolio is dynamically served at a public live URL. You can share this link with recruiters, on social networks, or in your resume!</p>
+            </div>
+          </div>
+          
+          <!-- Live Preview panel -->
+          <div class="preview-container">
+            <div class="preview-toolbar">
+              <span style="font-weight:600; font-size:0.9rem;">Web Preview (Simulation)</span>
+            </div>
+            <div class="preview-body" id="portfolio-preview-body" style="overflow-y:auto; padding: 12px;">
+              <div id="portfolio-preview-box" style="width:100%; min-height:100%;">
+                <div style="text-align:center; padding:100px 20px; color:var(--text-secondary);">
+                  <p style="font-size:1.1rem; margin-bottom:10px;">No Portfolio Active</p>
+                  <p style="font-size:0.85rem; color:var(--text-muted);">Select a theme and click "Generate Portfolio" on the left.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION: SAVED HISTORY ==================== -->
+      <section id="history" class="dashboard-section">
+        <div class="section-header">
+          <h1>Saved History</h1>
+          <p>Access your past AI generations, reload previews, or download PDFs.</p>
+        </div>
+        
+        <div class="card">
+          <div class="tab-nav">
+            <span class="tab-btn active" style="cursor:default;">Generated Resumes</span>
+          </div>
+          <div id="history-resumes-grid" class="history-grid">
+            <!-- Dynamic history cards loaded here -->
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="tab-nav">
+            <span class="tab-btn active" style="cursor:default;">Generated Cover Letters</span>
+          </div>
+          <div id="history-cl-grid" class="history-grid">
+            <!-- Dynamic history cards loaded here -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/app.js"></script>
+
+</body>
+</html>

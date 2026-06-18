@@ -1,0 +1,602 @@
+/* AI Resume & Portfolio Builder - Resume and Portfolio Templates */
+
+/* ==========================================================================
+   RESUME TEMPLATE 1: MINIMALIST CLASSIC (Traditional & Serif)
+   ========================================================================== */
+.resume-classic {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #222;
+  padding: 40px;
+  line-height: 1.5;
+  background-color: #fff;
+}
+
+.resume-classic .header {
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 15px;
+}
+
+.resume-classic .name {
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.resume-classic .contact-info {
+  font-size: 0.9rem;
+  color: #555;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.resume-classic .section {
+  margin-bottom: 20px;
+}
+
+.resume-classic .section-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  letter-spacing: 0.5px;
+  color: #111;
+}
+
+.resume-classic .summary-text {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.resume-classic .item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.resume-classic .item-subheader {
+  display: flex;
+  justify-content: space-between;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.resume-classic .item-bullets {
+  margin-left: 20px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.resume-classic .item-bullets li {
+  margin-bottom: 4px;
+  text-align: justify;
+}
+
+.resume-classic .skills-list {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   RESUME TEMPLATE 2: MODERN SLATE (Sidebar & Clean Sans-Serif)
+   ========================================================================== */
+.resume-modern {
+  font-family: 'Inter', sans-serif;
+  color: #2c3e50;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 297mm; /* Standard A4 Height ratio */
+  background-color: #fff;
+}
+
+.resume-modern .sidebar-pane {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 30px 20px;
+}
+
+.resume-modern .main-pane {
+  padding: 35px 30px;
+}
+
+.resume-modern .name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.resume-modern .role-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3498db;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.resume-modern .sidebar-pane .name {
+  color: #fff;
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.resume-modern .sidebar-section {
+  margin-bottom: 25px;
+}
+
+.resume-modern .sidebar-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #3498db;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.resume-modern .sidebar-contact {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.resume-modern .sidebar-contact div {
+  margin-bottom: 8px;
+}
+
+.resume-modern .sidebar-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-modern .sidebar-skill-badge {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ecf0f1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.resume-modern .section {
+  margin-bottom: 25px;
+}
+
+.resume-modern .section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2c3e50;
+  border-bottom: 2px solid #f1f2f6;
+  padding-bottom: 6px;
+  margin-bottom: 15px;
+}
+
+.resume-modern .summary-text {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.resume-modern .experience-item {
+  margin-bottom: 16px;
+}
+
+.resume-modern .item-title-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.resume-modern .item-subtitle-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  margin-bottom: 6px;
+}
+
+.resume-modern .item-bullets {
+  margin-left: 16px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.resume-modern .item-bullets li {
+  margin-bottom: 4px;
+}
+
+
+/* ==========================================================================
+   RESUME TEMPLATE 3: TECH INNOVATOR (Grid & Compact High-Density)
+   ========================================================================== */
+.resume-innovator {
+  font-family: 'Inter', sans-serif;
+  color: #1a1a24;
+  padding: 35px;
+  background-color: #fff;
+}
+
+.resume-innovator .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 3px solid #8b5cf6;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.resume-innovator .name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #8b5cf6;
+}
+
+.resume-innovator .contact-grid {
+  text-align: right;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.resume-innovator .section-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.resume-innovator .section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #8b5cf6;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.resume-innovator .section-title::after {
+  content: '';
+  flex-grow: 1;
+  height: 2px;
+  background-color: #ddd6fe;
+}
+
+.resume-innovator .summary-box {
+  background-color: #f5f3ff;
+  border-left: 4px solid #8b5cf6;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 12px;
+}
+
+.resume-innovator .skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.resume-innovator .skill-tag {
+  background-color: #e0e7ff;
+  color: #3730a3;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.resume-innovator .tech-item {
+  margin-bottom: 14px;
+}
+
+.resume-innovator .item-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.resume-innovator .item-meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.resume-innovator .item-bullets {
+  margin-left: 16px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.resume-innovator .item-bullets li {
+  margin-bottom: 2px;
+}
+
+
+/* ==========================================================================
+   PORTFOLIO WEBSITE CORE THEME STRUCTURES
+   ========================================================================== */
+
+/* PORTFOLIO THEME 1: DARK CYBER (Neon / Purple / Monospace details) */
+.portfolio-dark-cyber {
+  background-color: #0d0b15;
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+.portfolio-dark-cyber .navbar {
+  border-bottom: 1px solid #1e1b4b;
+  background-color: rgba(13, 11, 21, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.portfolio-dark-cyber .nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: #a855f7;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.portfolio-dark-cyber .hero {
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.portfolio-dark-cyber .hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.portfolio-dark-cyber .hero p {
+  color: #94a3b8;
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.portfolio-dark-cyber .section {
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.portfolio-dark-cyber .section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  border-bottom: 2px solid #3b0764;
+  padding-bottom: 10px;
+  margin-bottom: 40px;
+  display: inline-block;
+}
+
+.portfolio-dark-cyber .card {
+  background-color: #121020;
+  border: 1px solid #2e1065;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.portfolio-dark-cyber .card:hover {
+  border-color: #a855f7;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.25);
+}
+
+.portfolio-dark-cyber .tech-pill {
+  background-color: #2e1065;
+  color: #d8b4fe;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+/* PORTFOLIO THEME 2: GLASSMORPHIC LIGHT (Soft light gradient theme) */
+.portfolio-glass-light {
+  background: linear-gradient(135deg, #eef2f3 0%, #ffe4e6 100%);
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+.portfolio-glass-light .navbar {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.portfolio-glass-light .nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: #e11d48;
+}
+
+.portfolio-glass-light .hero {
+  padding: 120px 20px 80px;
+  text-align: center;
+}
+
+.portfolio-glass-light .hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.portfolio-glass-light .hero p {
+  color: #475569;
+  font-size: 1.25rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.portfolio-glass-light .section {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.portfolio-glass-light .section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.portfolio-glass-light .section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background-color: #e11d48;
+  margin: 8px auto 0;
+  border-radius: 20px;
+}
+
+.portfolio-glass-light .card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(244, 63, 94, 0.05);
+  transition: all 0.3s ease;
+}
+
+.portfolio-glass-light .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.portfolio-glass-light .tech-pill {
+  background-color: rgba(225, 29, 72, 0.08);
+  color: #e11d48;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+
+/* PORTFOLIO THEME 3: MINIMALIST CORPORATE (Premium Corporate Slate) */
+.portfolio-corporate {
+  background-color: #fafafa;
+  color: #1f2937;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+.portfolio-corporate .navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.portfolio-corporate .nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.portfolio-corporate .hero {
+  padding: 140px 20px 100px;
+  text-align: left;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.portfolio-corporate .hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.portfolio-corporate .hero p {
+  color: #4b5563;
+  font-size: 1.3rem;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.portfolio-corporate .section {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.portfolio-corporate .section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 30px;
+  border-left: 5px solid #2563eb;
+  padding-left: 15px;
+}
+
+.portfolio-corporate .card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+
+.portfolio-corporate .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: #cbd5e1;
+}
+
+.portfolio-corporate .tech-pill {
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

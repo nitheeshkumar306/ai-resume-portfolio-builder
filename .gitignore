@@ -1,0 +1,18 @@
+# Python virtual environment
+venv/
+ENV/
+.venv/
+env/
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local configurations & secrets
+.env
+instance/
+
+# OS specific files
+.DS_Store
+Thumbs.db
