@@ -1,5 +1,7 @@
 /* AI Resume & Portfolio Builder - API Service Layer */
 
+const API_BASE_URL = "https://ai-resume-backend-1lisp.onrender.com";
+
 const API = {
   // Helper for fetch requests
   async request(url, options = {}) {
@@ -13,7 +15,7 @@ const API = {
     options.credentials = 'include';
     
     try {
-      const response = await fetch(url, options);
+      const response = await fetch(`${API_BASE_URL}${url}`, options);
       const data = await response.json().catch(() => ({}));
       
       if (!response.ok) {
@@ -36,7 +38,6 @@ const API = {
   },
 
   async login(usernameOrEmail, password) {
-    // Treat the input as either username or email
     return this.request('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ username: usernameOrEmail, password })
@@ -160,3 +161,4 @@ const API = {
     });
   }
 };
+
