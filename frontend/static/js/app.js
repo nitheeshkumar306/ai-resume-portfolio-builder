@@ -1,4 +1,5 @@
 /* AI Resume & Portfolio Builder - Dashboard & App Controller */
+const API_BASE_URL = "https://ai-resume-backend-1lisp.onrender.com";
 
 // Global state variables
 let currentProfile = null;

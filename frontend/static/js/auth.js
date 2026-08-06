@@ -1,4 +1,5 @@
 /* AI Resume & Portfolio Builder - Authentication Handler */
+const API_BASE_URL = "https://ai-resume-backend-1lisp.onrender.com";
 
 document.addEventListener('DOMContentLoaded', () => {
   // Toggle forms
